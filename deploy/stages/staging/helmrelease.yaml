@@ -56,7 +56,7 @@ spec:
       image:
         tag: v2
       env:
-        FEATURE_LIVE_TREND: "true"
+        FEATURE_LIVE_TREND: "false"
     frontend:
       image:
         tag: latest
