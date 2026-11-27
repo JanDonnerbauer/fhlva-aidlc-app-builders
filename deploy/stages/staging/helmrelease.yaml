@@ -42,6 +42,12 @@ spec:
       enabled: false
     loadTest:
       enabled: true
+      # Gate with the Lab 3 spike profile: 1 min at 2 visits/s, ramp to 10/s, hold 1 min, back down.
+      env:
+        PROFILE: spike
+        RATE: "2"
+        SPIKE_FACTOR: "5"
+        DURATION: "1m"
     # --- Image tags: this is what a release changes ---
     auth-service:
       image:
