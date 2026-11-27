@@ -1,6 +1,8 @@
 {
-  "_comment": "Group 2 (Builders) SLOs as k6 thresholds. errorRate maps SLO 'G2-Builders-Error-Free-User-Actions' (95 % of user actions without errors): k6 checks http_req_failed rate < errorRate, i.e. failed requests / http_reqs. latencyP95 is a guardrail in milliseconds on http_req_duration over all requests, not an SLO (the SLOs have no latency target). steps stays empty: optional per-step p95/p99 in milliseconds, keyed by the 'name' tags in script.js.",
+  "_comment": "Group 2 (Builders) SLOs as k6 thresholds. errorRate maps SLO 'G2-Builders-Error-Free-User-Actions' (95 % of user actions without errors): k6 checks http_req_failed rate < errorRate, i.e. failed requests / http_reqs. latencyP95 is a guardrail in milliseconds on http_req_duration over all requests, not an SLO (the SLOs have no latency target). steps: per-step p95/p99 in milliseconds, keyed by the 'name' tags in script.js. statistics_trend p95 < 20 ms: about 4x the 4.5 ms baseline, so the gate catches FEATURE_LIVE_TREND.",
   "errorRate": 0.05,
   "latencyP95": 2000,
-  "steps": {}
+  "steps": {
+    "statistics_trend": { "p95": 20 }
+  }
 }
