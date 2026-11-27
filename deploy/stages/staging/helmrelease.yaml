@@ -46,6 +46,8 @@ spec:
     auth-service:
       image:
         tag: latest
+      env:
+        FEATURE_STRONG_PASSWORD_HASH: "true"
     beer-tracking-service:
       image:
         tag: latest
