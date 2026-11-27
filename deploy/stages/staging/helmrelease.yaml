@@ -42,6 +42,12 @@ spec:
       enabled: false
     loadTest:
       enabled: true
+      # Gate with the Lab 3 newcomers profile: new users register and log in under load.
+      env:
+        PROFILE: newcomers
+        RATE: "1"
+        SPIKE_FACTOR: "2"
+        DURATION: "1m"
     # --- Image tags: this is what a release changes ---
     auth-service:
       image:
