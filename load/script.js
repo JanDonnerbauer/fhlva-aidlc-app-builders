@@ -40,7 +40,11 @@ function thresholds() {
   const t = {
     // Smoke must be clean; the other profiles use the group's error budget.
     http_req_failed: [rule(PROFILE === 'smoke' ? 'rate==0' : `rate<${SLO.errorRate}`)],
+    // Sanity check that load actually reached the target; also lists the count with the thresholds.
+    http_reqs: ['count>0'],
   };
+  // Optional latency guardrail over all requests (not an SLO).
+  if (SLO.latencyP95) t.http_req_duration = [rule(`p(95)<${SLO.latencyP95}`)];
   for (const [step, slo] of Object.entries(SLO.steps || {})) {
     const rules = [];
     if (slo.p95) rules.push(rule(`p(95)<${slo.p95}`));
