@@ -55,6 +55,8 @@ spec:
     statistics-service:
       image:
         tag: v2
+      env:
+        FEATURE_LIVE_TREND: "true"
     frontend:
       image:
         tag: latest
